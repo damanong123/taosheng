@@ -129,8 +129,9 @@ class App {
             const result = await API.login(username, password);
             API.setToken(result.token);
             API.setCurrentUser(result.user);
+            this.resetGamePageState();
             this.showMainContainer();
-            this.loadUserProfile();
+            this.switchPage('profile');
         } catch (error) {
             errorEl.textContent = error.message;
         }
@@ -161,19 +162,41 @@ class App {
             const result = await API.register(username, password);
             API.setToken(result.token);
             API.setCurrentUser(result.user);
+            this.resetGamePageState();
             this.showMainContainer();
-            this.loadUserProfile();
+            this.switchPage('profile');
         } catch (error) {
             errorEl.textContent = error.message;
         }
     }
 
-    handleLogout() {
-        API.clearToken();
-        API.clearCurrentUser();
+    resetGamePageState() {
         if (this.game) {
             this.game.stop();
         }
+        this.game = null;
+
+        const gameSetup = document.getElementById('game-setup');
+        const gameContainer = document.getElementById('game-container');
+        const gameOverScreen = document.getElementById('game-over-screen');
+
+        if (gameSetup) gameSetup.classList.remove('hidden');
+        if (gameContainer) gameContainer.classList.add('hidden');
+        if (gameOverScreen) gameOverScreen.classList.add('hidden');
+
+        const timerEl = document.getElementById('timer');
+        const pauseBtn = document.getElementById('pauseBtn');
+        if (timerEl) {
+            timerEl.textContent = '10.0';
+            timerEl.classList.remove('danger');
+        }
+        if (pauseBtn) pauseBtn.textContent = '暂停';
+    }
+
+    handleLogout() {
+        API.clearToken();
+        API.clearCurrentUser();
+        this.resetGamePageState();
         this.showAuthContainer();
         this.showLoginForm();
 

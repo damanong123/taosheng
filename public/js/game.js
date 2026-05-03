@@ -234,8 +234,8 @@ class EscapeGame {
             }
         }
 
-        if (newX < 0 || newX + this.player.size > this.mapWidth ||
-            newY < 0 || newY + this.player.size > this.mapHeight) {
+        if (newX < 1 || newX + this.player.size > this.mapWidth - 1 ||
+            newY < 1 || newY + this.player.size > this.mapHeight - 1) {
             return true;
         }
 
